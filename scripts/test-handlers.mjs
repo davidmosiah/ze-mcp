@@ -46,7 +46,8 @@ const deniedMutations = await handlePlaceOrder(
   { client, tokens, allowMutations: false, fetchImpl }
 );
 assert.equal(deniedMutations.isError, true);
-assert.match(JSON.stringify(deniedMutations.structuredContent), /USER_ACTION_REQUIRED|ZE_ALLOW_MUTATIONS/);
+assert.equal("structuredContent" in deniedMutations, false);
+assert.match(deniedMutations.content?.[0]?.text ?? "", /USER_ACTION_REQUIRED|ZE_ALLOW_MUTATIONS/);
 assert.equal(fetches, 0, "place-order must not hit Zé when mutations are off");
 
 fetches = 0;
@@ -55,7 +56,8 @@ const deniedIntent = await handlePlaceOrder(
   { client, tokens, allowMutations: true, fetchImpl }
 );
 assert.equal(deniedIntent.isError, true);
-assert.match(JSON.stringify(deniedIntent.structuredContent), /explicit_user_intent/);
+assert.equal("structuredContent" in deniedIntent, false);
+assert.match(deniedIntent.content?.[0]?.text ?? "", /explicit_user_intent/);
 assert.equal(fetches, 0, "place-order must not hit Zé without explicit_user_intent");
 
 const deniedLogout = await handleLogout({ response_format: "json" }, { tokens });
@@ -72,7 +74,8 @@ const guestPay = await handlePlaceOrder(
   { client: guestClient, tokens: guestTokens, allowMutations: true, fetchImpl }
 );
 assert.equal(guestPay.isError, true);
-assert.match(JSON.stringify(guestPay.structuredContent), /guest/i);
+assert.equal("structuredContent" in guestPay, false);
+assert.match(guestPay.content?.[0]?.text ?? "", /guest/i);
 assert.equal(fetches, 0);
 
 fetches = 0;
@@ -81,7 +84,8 @@ const deniedAge = await handlePlaceOrder(
   { client, tokens, allowMutations: true, fetchImpl }
 );
 assert.equal(deniedAge.isError, true);
-assert.match(JSON.stringify(deniedAge.structuredContent), /legal|18/i);
+assert.equal("structuredContent" in deniedAge, false);
+assert.match(deniedAge.content?.[0]?.text ?? "", /legal|18/i);
 assert.equal(fetches, 0);
 
 fetches = 0;
@@ -98,7 +102,8 @@ const deniedCouponMutations = await handleApplyCoupon(
   { client, tokens, allowMutations: false, fetchImpl }
 );
 assert.equal(deniedCouponMutations.isError, true);
-assert.match(JSON.stringify(deniedCouponMutations.structuredContent), /USER_ACTION_REQUIRED|ZE_ALLOW_MUTATIONS/);
+assert.equal("structuredContent" in deniedCouponMutations, false);
+assert.match(deniedCouponMutations.content?.[0]?.text ?? "", /USER_ACTION_REQUIRED|ZE_ALLOW_MUTATIONS/);
 assert.equal(fetches, 0, "applyCoupon must not hit Zé when mutations are off");
 
 fetches = 0;
@@ -107,7 +112,8 @@ const deniedCouponIntent = await handleApplyCoupon(
   { client, tokens, allowMutations: true, fetchImpl }
 );
 assert.equal(deniedCouponIntent.isError, true);
-assert.match(JSON.stringify(deniedCouponIntent.structuredContent), /explicit_user_intent/);
+assert.equal("structuredContent" in deniedCouponIntent, false);
+assert.match(deniedCouponIntent.content?.[0]?.text ?? "", /explicit_user_intent/);
 assert.equal(fetches, 0, "applyCoupon must not hit Zé without explicit_user_intent");
 
 fetches = 0;
@@ -116,7 +122,8 @@ const deniedClearMutations = await handleClearCartItems(
   { client, tokens, allowMutations: false, fetchImpl }
 );
 assert.equal(deniedClearMutations.isError, true);
-assert.match(JSON.stringify(deniedClearMutations.structuredContent), /USER_ACTION_REQUIRED|ZE_ALLOW_MUTATIONS/);
+assert.equal("structuredContent" in deniedClearMutations, false);
+assert.match(deniedClearMutations.content?.[0]?.text ?? "", /USER_ACTION_REQUIRED|ZE_ALLOW_MUTATIONS/);
 assert.equal(fetches, 0, "clearCartItems must not hit Zé when mutations are off");
 
 fetches = 0;
@@ -125,7 +132,8 @@ const deniedClearIntent = await handleClearCartItems(
   { client, tokens, allowMutations: true, fetchImpl }
 );
 assert.equal(deniedClearIntent.isError, true);
-assert.match(JSON.stringify(deniedClearIntent.structuredContent), /explicit_user_intent/);
+assert.equal("structuredContent" in deniedClearIntent, false);
+assert.match(deniedClearIntent.content?.[0]?.text ?? "", /explicit_user_intent/);
 assert.equal(fetches, 0, "clearCartItems must not hit Zé without explicit_user_intent");
 
 fetches = 0;
@@ -134,7 +142,8 @@ const deniedCompleteMutations = await handleCompleteCheckout(
   { client, tokens, allowMutations: false, fetchImpl }
 );
 assert.equal(deniedCompleteMutations.isError, true);
-assert.match(JSON.stringify(deniedCompleteMutations.structuredContent), /USER_ACTION_REQUIRED|ZE_ALLOW_MUTATIONS/);
+assert.equal("structuredContent" in deniedCompleteMutations, false);
+assert.match(deniedCompleteMutations.content?.[0]?.text ?? "", /USER_ACTION_REQUIRED|ZE_ALLOW_MUTATIONS/);
 assert.equal(fetches, 0, "completeCheckout must not hit Zé when mutations are off");
 
 fetches = 0;
@@ -143,7 +152,8 @@ const deniedCompleteIntent = await handleCompleteCheckout(
   { client, tokens, allowMutations: true, fetchImpl }
 );
 assert.equal(deniedCompleteIntent.isError, true);
-assert.match(JSON.stringify(deniedCompleteIntent.structuredContent), /explicit_user_intent/);
+assert.equal("structuredContent" in deniedCompleteIntent, false);
+assert.match(deniedCompleteIntent.content?.[0]?.text ?? "", /explicit_user_intent/);
 assert.equal(fetches, 0, "completeCheckout must not hit Zé without explicit_user_intent");
 
 fetches = 0;
@@ -172,7 +182,8 @@ const guestCancel = await handleCancelOrder(
   { client: guestClient, tokens: guestTokens, allowMutations: true, fetchImpl }
 );
 assert.equal(guestCancel.isError, true);
-assert.match(JSON.stringify(guestCancel.structuredContent), /guest/i);
+assert.equal("structuredContent" in guestCancel, false);
+assert.match(guestCancel.content?.[0]?.text ?? "", /guest/i);
 assert.equal(fetches, 0);
 
 console.log(JSON.stringify({ ok: true, suite: "handlers", fetches }, null, 2));
